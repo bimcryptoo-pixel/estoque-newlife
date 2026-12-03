@@ -197,7 +197,7 @@
     <div class="font-bold mb-1">🔑 Alterar senha</div>
     <div class="text-sm text-gray-500 mb-3">Usuário: <b id="senhaUserNome"></b> <span class="text-gray-400" id="senhaUserLogin"></span></div>
     <label class="lbl">Nova senha</label>
-    <input id="senhaNova" type="password" class="inp text-sm mb-2" placeholder="Mínimo 4 caracteres" autocomplete="new-password">
+    <input id="senhaNova" type="password" class="inp text-sm mb-2" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
     <label class="lbl">Confirmar nova senha</label>
     <input id="senhaConf" type="password" class="inp text-sm mb-2" placeholder="Repita a nova senha" autocomplete="new-password">
     <button class="btn-ghost w-full mb-2 !py-2 text-sm" onclick="gerarSenhaTemp()">🎲 Gerar senha temporária</button>
@@ -3600,13 +3600,25 @@ async function salvarNovaSenha(){
   if(!senhaEditId){ fecharEditorSenha(); return; }
   const nova = document.getElementById('senhaNova').value;
   const conf = document.getElementById('senhaConf').value;
-  if(nova.length < 4){ toast('A senha deve ter no mínimo 4 caracteres.','erro'); return; }
+  if(nova.length < 8){ toast('A nova senha precisa de no mínimo 8 caracteres.','erro'); return; }
   if(nova !== conf){ toast('As senhas não coincidem.','erro'); return; }
-  try{
-    await apiPATCH('usuarios', `id=eq.${senhaEditId}`, {senha: nova});
-    toast('Senha alterada. ✓','ok');
+  /* 03/12/2026 — o PATCH legado ({senha}) NÃO trocava a senha de login: o login
+     confere senha_hash no servidor. Agora chama admin-redefinir-senha, que grava
+     o hash e neutraliza a coluna legada. Efeitos obrigatórios da ação (sem flag
+     para evitá-los): TODAS as sessões do usuário são revogadas e exige_troca_senha
+     fica true — ele cria uma senha própria no próximo login. revogar_passkeys:
+     false — a troca de senha NÃO apaga a digital/rosto dele. */
+  const r = await authChamar('admin-redefinir-senha', { usuario_id: senhaEditId, nova_senha: nova, revogar_passkeys: false });
+  if(r.tipo === 'ok'){
+    const proprio = senhaEditId === (sessao && sessao.id);
+    toast(proprio
+      ? 'Senha alterada. ✓ Sua sessão foi encerrada — entre novamente com a nova senha e crie outra no primeiro acesso.'
+      : 'Senha alterada. ✓ O usuário vai precisar criar uma nova senha no próximo login.', 'ok');
     fecharEditorSenha();
-  }catch(e){ toast('Erro: '+e.message,'erro'); }
+    return;
+  }
+  if(r.tipo === 'erro'){ toast(r.mensagem, 'erro'); return; }
+  toast('Não foi possível alterar a senha agora — o servidor não respondeu como esperado. Tente de novo.', 'alerta');
 }
 async function criarProduto(){
   const nome=document.getElementById('pNome').value.trim(),
