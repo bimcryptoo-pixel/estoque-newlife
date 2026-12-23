@@ -204,6 +204,59 @@
   .btn-brand{ border-radius:0.65rem; }
   .inp{ border-radius:0.65rem; }
   tbody tr:hover, .rowline:hover{ background:var(--row-hover); }
+
+  /* ===== FASE 2 ESTRUTURAL (Fabio, 23/12/2026) — botões interativos ===== */
+  .f2-ola{ font-size:1.45rem; font-weight:800; line-height:1.15; }
+  .f2-data{ color:var(--muted); font-size:.85rem; margin:.25rem 0 1.1rem; }
+  .f2-sec{ font-size:.72rem; letter-spacing:.14em; font-weight:800; color:var(--muted); margin:1.4rem 0 .6rem; text-transform:uppercase; }
+  .f2-kpis{ display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+  @media (min-width:768px){ .f2-kpis{ grid-template-columns:repeat(4,1fr); } }
+  .f2-kpi{ text-align:left; background:var(--surface); border:1px solid var(--border); border-top:3px solid #C1272D; border-radius:.85rem; padding:1rem; cursor:pointer; transition:transform .15s, box-shadow .15s, border-color .15s; color:var(--text); width:100%; }
+  .f2-kpi:hover{ transform:translateY(-2px); border-color:var(--brand); box-shadow:0 8px 20px rgba(0,0,0,.18); }
+  .f2-kpi:active{ transform:scale(.98); }
+  .f2-kpi .n{ font-size:1.9rem; font-weight:800; line-height:1; }
+  .f2-kpi .l{ font-size:.85rem; font-weight:600; margin-top:.35rem; }
+  .f2-kpi .d{ font-size:.75rem; color:var(--muted); margin-top:.3rem; }
+  .f2-mods{ display:grid; grid-template-columns:1fr; gap:.6rem; }
+  @media (min-width:768px){ .f2-mods{ grid-template-columns:1fr 1fr; } }
+  @media (min-width:1280px){ .f2-mods{ grid-template-columns:1fr 1fr 1fr; } }
+  .f2-mod{ display:flex; align-items:center; gap:.8rem; text-align:left; background:var(--surface); border:1px solid var(--border); border-radius:.85rem; padding:1rem; cursor:pointer; transition:transform .15s, border-color .15s, background .15s; color:var(--text); width:100%; }
+  .f2-mod:hover{ transform:translateY(-2px); border-color:var(--brand); background:var(--row-hover); }
+  .f2-mod:active{ transform:scale(.985); }
+  .f2-mod .ic{ font-size:1.5rem; }
+  .f2-mod .t{ font-weight:800; font-size:.98rem; }
+  .f2-mod .s{ color:var(--muted); font-size:.78rem; margin-top:.1rem; }
+  .f2-mod .seta{ margin-left:auto; color:var(--brand); font-size:1.3rem; font-weight:800; }
+  .f2-lista{ background:var(--surface); border:1px solid var(--border); border-radius:.85rem; padding:.25rem 1rem; }
+  .f2-item{ display:flex; align-items:center; gap:.6rem; width:100%; text-align:left; padding:.85rem 0; border-bottom:1px solid var(--border-soft); background:transparent; color:var(--text); cursor:pointer; transition:background .15s; }
+  .f2-item:last-child{ border-bottom:none; }
+  .f2-item:hover{ background:var(--row-hover); }
+  /* menu lateral PC */
+  nav .tabbtn{ border-left:3px solid transparent; border-radius:.6rem; transition:background .15s, color .15s, transform .15s; }
+  nav .tabbtn:hover{ transform:translateX(2px); }
+  nav .tabbtn.active{ background:var(--row-hover); border-left-color:#C1272D; color:var(--brand); font-weight:800; }
+  /* nav inferior celular */
+  #navMob .f2-navbtn{ flex:1; display:flex; flex-direction:column; align-items:center; gap:1px; padding:.45rem 0 .3rem; font-size:.68rem; font-weight:600; color:var(--muted); background:transparent; border:none; cursor:pointer; transition:color .15s, transform .15s; }
+  #navMob .f2-navbtn .i{ font-size:1.25rem; line-height:1.15; }
+  #navMob .f2-navbtn:active{ transform:scale(.94); }
+  #navMob .f2-navbtn.active{ color:var(--brand); font-weight:800; }
+  #menuMobGrid button{ transition:transform .15s, border-color .15s; }
+  #menuMobGrid button:active{ transform:scale(.96); border-color:var(--brand); }
+  /* OS Clientes */
+  .f2-novaos{ font-size:.95rem !important; padding:.7rem 1.3rem !important; box-shadow:0 6px 16px rgba(193,39,45,.35); transition:transform .15s, box-shadow .15s; }
+  .f2-novaos:hover{ transform:translateY(-1px); box-shadow:0 10px 22px rgba(193,39,45,.45); }
+  .f2-novaos:active{ transform:scale(.97); }
+  #osBusca{ font-size:1rem; padding:.8rem 1rem; border-radius:.85rem; }
+  #osFiltroSituacao button, .f2-statuschip{ border-radius:999px !important; padding:.55rem 1.05rem !important; transition:transform .15s, background .15s, color .15s; }
+  #osFiltroSituacao button:active, .f2-statuschip:active{ transform:scale(.96); }
+  .f2-statuschip.ativo{ background:#C1272D !important; color:#fff !important; border-color:#C1272D !important; font-weight:800; }
+  .f2-oscard{ border:1px solid var(--border) !important; border-left:4px solid var(--border) !important; border-radius:.9rem !important; padding:.85rem !important; background:var(--surface); transition:transform .15s, border-color .15s, box-shadow .15s; }
+  .f2-oscard:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.16); }
+  .f2-oscard:active{ transform:scale(.995); }
+  .f2-oscard[data-status="aberta"]{ border-left-color:#f59e0b !important; }
+  .f2-oscard[data-status="em_atendimento"]{ border-left-color:#3b82f6 !important; }
+  .f2-oscard[data-status="concluida"]{ border-left-color:#22c55e !important; }
+  .f2-oscard[data-status="cancelada"]{ border-left-color:#9ca3af !important; opacity:.75; }
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900 min-h-screen">
@@ -341,6 +394,26 @@
 
       <!-- ===== INÍCIO / DASHBOARD ===== -->
       <section id="aba-inicio">
+        <!-- FASE 2: saudação + KPIs clicáveis + módulos + últimas OS -->
+        <div class="f2-ola" id="f2Ola">Olá</div>
+        <div class="f2-data" id="f2Data"></div>
+        <div class="f2-kpis">
+          <button class="f2-kpi" onclick="f2IrOS('aberta')"><div class="n" id="f2KpiAbertas">—</div><div class="l">📂 OS abertas</div><div class="d">toque para ver a lista</div></button>
+          <button class="f2-kpi" onclick="f2IrOS('em_atendimento')"><div class="n" id="f2KpiAtend">—</div><div class="l">🔧 Em atendimento</div><div class="d">equipe em campo agora</div></button>
+          <button class="f2-kpi" onclick="f2IrOS('concluida')"><div class="n" id="f2KpiConcl">—</div><div class="l">✅ Concluídas hoje</div><div class="d">trabalho entregue no dia</div></button>
+          <button class="f2-kpi" onclick="document.getElementById('listaVencendo').scrollIntoView({behavior:'smooth',block:'center'})"><div class="n" id="f2KpiEstoque">—</div><div class="l">📦 Estoque baixo</div><div class="d" id="f2KpiVencendo">lotes vencendo</div></button>
+        </div>
+        <div class="f2-sec">Módulos</div>
+        <div class="f2-mods">
+          <button class="f2-mod" data-aba="osclientes" onclick="mostrarAba('osclientes')"><span class="ic">🔧</span><span><span class="t">OS Clientes</span><div class="s">Ordens de serviço</div></span><span class="seta">›</span></button>
+          <button class="f2-mod" data-aba="ostecnico" onclick="mostrarAba('ostecnico')"><span class="ic">📱</span><span><span class="t">Minhas OS</span><div class="s">Atendimentos do dia</div></span><span class="seta">›</span></button>
+          <button class="f2-mod" data-aba="inicio" onclick="document.getElementById('listaVencendo').scrollIntoView({behavior:'smooth',block:'center'})"><span class="ic">📦</span><span><span class="t">Estoque atual</span><div class="s">Produtos, lotes e validades</div></span><span class="seta">›</span></button>
+          <button class="f2-mod" data-aba="cadastros" onclick="mostrarAba('cadastros')"><span class="ic">🏥</span><span><span class="t">Clientes</span><div class="s">Cadastros e equipamentos</div></span><span class="seta">›</span></button>
+          <button class="f2-mod" data-aba="ospainel" onclick="mostrarAba('ospainel')"><span class="ic">📊</span><span><span class="t">Painel OS</span><div class="s">Indicadores</div></span><span class="seta">›</span></button>
+          <button class="f2-mod" data-aba="admin" onclick="mostrarAba('admin')"><span class="ic">⚙️</span><span><span class="t">Admin</span><div class="s">Usuários e permissões</div></span><span class="seta">›</span></button>
+        </div>
+        <div class="f2-sec">Últimas OS</div>
+        <div class="f2-lista mb-4" id="f2UltimasOS"><div class="text-sm text-gray-400 py-3">Carregando…</div></div>
         <div class="card p-4 mb-4">
           <div class="font-bold mb-2">⚠️ Lotes vencendo</div>
           <div id="listaVencendo" class="text-sm text-gray-500">Carregando…</div>
@@ -1180,7 +1253,7 @@
             <div class="flex gap-2 flex-wrap">
               <button class="btn-ghost !w-auto !py-2 !px-4 text-sm" onclick="osAbrirClientes()">👥 Clientes</button>
               <button class="btn-ghost !w-auto !py-2 !px-4 text-sm" onclick="osRelatorioResumido()">📋 Relatório resumido</button>
-              <button class="btn-brand !w-auto !py-2 !px-4 text-sm" onclick="novaOS()">＋ Nova OS</button>
+              <button class="btn-brand f2-novaos !w-auto" onclick="novaOS()">＋ Nova OS</button>
             </div>
           </div>
           <div class="flex gap-2 mb-3" id="osFiltroSituacao">
@@ -1188,8 +1261,15 @@
             <button data-sit="concluida" onclick="osMudarSituacao('concluida')" class="btn-ghost !w-auto !py-1.5 !px-3 text-sm">✅ Concluídas</button>
             <button data-sit="todas" onclick="osMudarSituacao('todas')" class="btn-ghost !w-auto !py-1.5 !px-3 text-sm">📋 Todas</button>
           </div>
+          <div class="flex gap-2 mb-3 flex-wrap" id="osStatusChips">
+            <button data-st="" onclick="f2StatusChip('')" class="btn-ghost f2-statuschip !w-auto text-sm">Todos os status</button>
+            <button data-st="aberta" onclick="f2StatusChip('aberta')" class="btn-ghost f2-statuschip !w-auto text-sm">📂 Aberta</button>
+            <button data-st="em_atendimento" onclick="f2StatusChip('em_atendimento')" class="btn-ghost f2-statuschip !w-auto text-sm">🔧 Em atendimento</button>
+            <button data-st="concluida" onclick="f2StatusChip('concluida')" class="btn-ghost f2-statuschip !w-auto text-sm">✅ Concluída</button>
+            <button data-st="cancelada" onclick="f2StatusChip('cancelada')" class="btn-ghost f2-statuschip !w-auto text-sm">❌ Cancelada</button>
+          </div>
           <div class="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-2 mb-3">
-            <input id="osBusca" class="inp text-sm" placeholder="🔎 Nº, cliente ou equipamento…" oninput="osBuscaDebounce()">
+            <input id="osBusca" class="inp col-span-2" placeholder="🔎 Buscar por Nº, cliente ou equipamento…" oninput="osBuscaDebounce()">
             <select id="osFiltroStatus" class="inp text-sm" onchange="osRecarregar()">
               <option value="">Todos os status</option>
               <option value="aberta">📂 Aberta</option>
@@ -1234,7 +1314,7 @@
                 <div id="osOpOpcoes" class="overflow-y-auto"></div>
               </div>
             </div>
-            <div class="flex gap-2">
+            <div class="flex gap-2 col-span-2 lg:col-span-1">
               <button class="btn-ghost text-sm flex-1" onclick="osTelaTipos()">🏷️ Tipos / Etiquetas</button>
               <button class="btn-ghost text-sm flex-1" onclick="osTelaEquipamentos()">🔧 Equip.</button>
             </div>
@@ -1590,8 +1670,12 @@
      Filha direta do body + camada promovida = a barra acompanha o rodapé.
      Nasce hidden; o entrarApp() revela (logout é reload → volta a esconder). -->
 <nav id="navMob" class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t z-40 hidden" style="padding-bottom:env(safe-area-inset-bottom);transform:translateZ(0);-webkit-transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden">
-  <div class="flex items-center justify-center px-4 py-2.5">
-    <button onclick="abrirMenuMob()" class="flex items-center gap-1.5 font-semibold text-gray-700"><span class="text-xl">☰</span><span class="text-sm">Menu</span></button>
+  <div class="flex items-stretch px-2">
+    <button class="f2-navbtn tabbtn" data-aba="inicio" onclick="mostrarAba('inicio')"><span class="i">🏠</span>Início</button>
+    <button class="f2-navbtn tabbtn" data-aba="osclientes" onclick="mostrarAba('osclientes')"><span class="i">🔧</span>OS</button>
+    <button class="f2-navbtn tabbtn" data-aba="ostecnico" onclick="mostrarAba('ostecnico')"><span class="i">📱</span>Minhas OS</button>
+    <button class="f2-navbtn tabbtn" data-aba="cadastros" onclick="mostrarAba('cadastros')"><span class="i">🏥</span>Clientes</button>
+    <button class="f2-navbtn" onclick="abrirMenuMob()"><span class="i">☰</span>Menu</button>
   </div>
 </nav>
 
@@ -2203,10 +2287,58 @@ async function carregarDashboard(){
     ]);
     renderVencendo(vencendo);
     renderAbaixoMin(prods, estoque);
+    renderInicioFase2(prods, estoque, vencendo);
     cacheEstoque = estoque;
     renderEstLinhas();
     renderEstoque();
   }catch(e){ toast('Erro ao carregar dashboard: '+e.message,'erro'); }
+}
+
+
+/* ===== FASE 2: tela inicial estrutural (KPIs reais + últimas OS) ===== */
+function f2IrOS(status){
+  mostrarAba('osclientes');
+  const sel = document.getElementById('osFiltroStatus');
+  if(sel){ sel.value = status; }
+  if(typeof f2SyncStatusChips==='function') f2SyncStatusChips();
+  if(typeof osRecarregar==='function') osRecarregar();
+}
+function f2AbrirOS(id){ mostrarAba('osclientes'); verOS(id); }
+async function renderInicioFase2(prods, estoque, vencendo){
+  try{
+    const nome = ((sessao && sessao.nome) || '').trim().split(' ')[0];
+    const ola = document.getElementById('f2Ola');
+    if(ola) ola.textContent = 'Olá' + (nome ? ', ' + nome : '');
+    const dt = document.getElementById('f2Data');
+    if(dt){ const d = new Date(); const txt = d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); dt.textContent = txt.charAt(0).toUpperCase()+txt.slice(1) + ' · Fortaleza/CE'; }
+    /* estoque baixo: mesma conta do card "Abaixo do estoque mínimo" */
+    const tot = {};
+    (estoque||[]).forEach(r=>{ tot[r.produto] = (tot[r.produto]||0) + Number(r.quantidade||0); });
+    const baixos = (prods||[]).filter(p=>Number(p.estoque_minimo||0) > 0 && (tot[p.nome]||0) < Number(p.estoque_minimo)).length;
+    const ke = document.getElementById('f2KpiEstoque'); if(ke) ke.textContent = baixos;
+    const kv = document.getElementById('f2KpiVencendo'); if(kv) kv.textContent = (vencendo||[]).length + ' lote(s) vencendo em 90 dias';
+    /* KPIs de OS: contagem leve (limit=1 + Content-Range), sem baixar a lista */
+    const hoje = new Date(); hoje.setHours(0,0,0,0);
+    const isoHoje = hoje.getFullYear()+'-'+String(hoje.getMonth()+1).padStart(2,'0')+'-'+String(hoje.getDate()).padStart(2,'0')+'T00:00:00-03:00';
+    const [ab, at, co, ult] = await Promise.all([
+      apiCount('os_clientes?status=eq.aberta'),
+      apiCount('os_clientes?status=eq.em_atendimento'),
+      apiCount('os_clientes?status=eq.concluida&updated_at=gte.'+encodeURIComponent(isoHoje)),
+      apiGET('os_clientes?select=id,numero,status,created_at,clientes(nome,tipo)&order=created_at.desc&limit=5').catch(()=>[]),
+    ]);
+    const set = (id,v)=>{ const el=document.getElementById(id); if(el) el.textContent = (v==null ? '—' : v.toLocaleString('pt-BR')); };
+    set('f2KpiAbertas', ab); set('f2KpiAtend', at); set('f2KpiConcl', co);
+    const box = document.getElementById('f2UltimasOS');
+    if(box){
+      box.innerHTML = (ult && ult.length) ? ult.map(o=>`
+        <button class="f2-item" onclick="f2AbrirOS('${o.id}')">
+          <span class="flex-1 min-w-0"><span class="font-bold text-sm">${esc(o.numero||'')}</span>
+          <span class="text-sm text-gray-500"> · ${esc(o.clientes?fmtCliNome(o.clientes.nome,o.clientes.tipo):'—')}</span></span>
+          ${osStatusBadge(o.status)}<span class="seta" style="color:var(--brand);font-weight:800">›</span>
+        </button>`).join('')
+        : '<div class="text-sm text-gray-400 py-3">Nenhuma OS encontrada.</div>';
+    }
+  }catch(e){ /* KPI é enfeite útil: falha aqui nunca trava o dashboard */ }
 }
 
 function renderVencendo(lista){
@@ -6634,7 +6766,18 @@ function osFiltroClienteMudou(){
   }
   osRecarregar();
 }
+function f2SyncStatusChips(){
+  const v = (document.getElementById('osFiltroStatus')||{}).value || '';
+  document.querySelectorAll('#osStatusChips .f2-statuschip').forEach(b=>b.classList.toggle('ativo', b.dataset.st===v));
+}
+function f2StatusChip(st){
+  const sel = document.getElementById('osFiltroStatus');
+  if(sel) sel.value = st;
+  f2SyncStatusChips();
+  osRecarregar();
+}
 async function osRecarregar(){
+  f2SyncStatusChips();
   OS_CACHE = []; OS_OFFSET = 0; OS_TEM_MAIS = false; OS_TOTAL = null;
   const __pr = osPeriodoRange(); const __rs = document.getElementById('osPeriodoResumo'); if(__rs) __rs.textContent = __pr ? ('📅 Exibindo OSs ' + __pr.rotulo) : '';
   const box = document.getElementById('osLista');
@@ -6844,7 +6987,7 @@ function renderOSLista(){
       if(o._form) conts.push('📝');
       if(o._assin) conts.push('✍️');
       return `
-    <div class="border rounded-xl p-3 min-w-0 hover:bg-gray-50 cursor-pointer flex flex-col gap-1.5" onclick="verOS('${o.id}')">
+    <div class="f2-oscard min-w-0 cursor-pointer flex flex-col gap-1.5" data-status="${o.status}" onclick="verOS('${o.id}')">
       <div class="flex items-start gap-2">
         <div class="font-bold flex-1 min-w-0" style="font-size:15px;line-height:1.25">${esc(o.clientes?fmtCliNome(o.clientes.nome,o.clientes.tipo):'—')}</div>
         <div class="font-bold text-brand text-[13px] whitespace-nowrap pt-[2px]">${esc(o.numero)}</div>
