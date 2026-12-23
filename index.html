@@ -17,19 +17,19 @@
 <style>
   :root, [data-theme="claro"]{
     --brand:#C1272D; --brand-dark:#9c1e23;
-    --bg:#f3f4f6; --surface:#ffffff; --surface2:#f9fafb;
+    --bg:#f8f9fb; --surface:#ffffff; --surface2:#f3f4f6;
     --text:#111827; --muted:#6b7280; --faint:#9ca3af;
     --border:#e5e7eb; --border-soft:#f1f1f1;
     --row-alt:rgba(0,0,0,.028); --row-hover:rgba(193,39,45,.08);
     --input-bg:#ffffff; --input-border:#d1d5db;
   }
   [data-theme="escuro"]{
-    --brand:#f0434d; --brand-dark:#d21f2d;
-    --bg:#09090b; --surface:#111114; --surface2:#18181c;
-    --text:#f4f4f5; --muted:#a1a1aa; --faint:#82828c;
-    --border:#26262b; --border-soft:#1b1b1f;
+    --brand:#E5383B; --brand-dark:#C1272D;
+    --bg:#000000; --surface:#141414; --surface2:#1a1a1a;
+    --text:#ffffff; --muted:#a3a3a3; --faint:#8a8a8a;
+    --border:#2a2a2a; --border-soft:#222222;
     --row-alt:rgba(255,255,255,.028); --row-hover:rgba(240,67,77,.13);
-    --input-bg:#111114; --input-border:#3f3f46;
+    --input-bg:#141414; --input-border:#3a3a3a;
   }
   body{ font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
   #app > header{ background:var(--surface); border-color:var(--border); }
@@ -42,6 +42,7 @@
   /* ajustes de utilitários do Tailwind por tema */
   [data-theme="escuro"] .bg-white{ background-color:var(--surface) !important; }
   [data-theme="escuro"] .bg-gray-100{ background-color:var(--bg) !important; }
+  [data-theme="claro"] .bg-gray-100{ background-color:var(--bg) !important; }
   [data-theme="escuro"] .bg-gray-50{ background-color:var(--surface2) !important; }
   [data-theme="escuro"] .bg-gray-200{ background-color:var(--border) !important; }
   [data-theme="escuro"] .bg-gray-800{ background-color:#27272a !important; }
@@ -64,6 +65,10 @@
   [data-theme="escuro"] .border-red-300, [data-theme="escuro"] .border-red-200{ border-color:rgba(248,113,113,.40) !important; }
   [data-theme="escuro"] .hover\:bg-white:hover{ background-color:var(--surface2) !important; }
   [data-theme="escuro"] select.inp option{ background-color:var(--surface); color:var(--text); }
+  /* LOGO NO ESCURO (23/12/2026): logo.png tem fundo branco — sem caixa branca
+     sobre o preto. invert+hue-rotate: branco vira preto, vermelho continua
+     vermelho e o texto preto vira branco; screen funde o preto no fundo. */
+  [data-theme="escuro"] .logo-app{ filter:invert(1) hue-rotate(180deg) saturate(3) brightness(.7) contrast(1.1); mix-blend-mode:screen; }
   /* ===== TEMA CINZA CLARO (pedido do Fabio, 03/11/2026) =====
      O branco puro "dói na vista": fundo e cartões viram cinza suave, SEM
      escurecer texto nem marca. Tema claro como o padrão — e os quadros de
@@ -84,7 +89,8 @@
   [data-theme="cinza"] select.inp option{ background-color:var(--surface); color:var(--text); }
   /* ASSINATURA INTOCÁVEL: os pads têm a classe bg-white — a regra por ID
      (mais forte que a de classe acima) devolve o branco puro aos quadros. */
-  [data-theme="cinza"] #osPad, [data-theme="cinza"] #osPadTec, [data-theme="cinza"] #tecFluxoPad{ background:#ffffff !important; }
+  [data-theme="cinza"] #osPad, [data-theme="cinza"] #osPadTec, [data-theme="cinza"] #tecFluxoPad,
+  [data-theme="escuro"] #osPad, [data-theme="escuro"] #osPadTec, [data-theme="escuro"] #tecFluxoPad{ background:#ffffff !important; }
   .brand{ color:var(--brand); }
   .bg-brand{ background:var(--brand); }
   .bg-brand-dark{ background:var(--brand-dark); }
@@ -184,6 +190,20 @@
     main{ padding:0 !important; }
     .overflow-x-auto{ overflow:visible !important; }
   }
+
+  /* ===== PADRÃO VISUAL APROVADO (Fabio, 23/12/2026) — só visual =====
+     Escuro: preto de verdade + vermelho da empresa nos detalhes.
+     Claro: fundo #f8f9fb, cartões brancos, vermelho nos detalhes.
+     Listas limpas, celular e PC, todos os módulos. */
+  .card{ border-radius:0.75rem; }
+  [data-theme="escuro"] .card{ box-shadow:none; }
+  #app > header{ border-bottom:2px solid #C1272D; }
+  .tabbtn.active{ color:var(--brand); font-weight:700; }
+  #navMob{ background:var(--surface); border-top:1px solid var(--border); }
+  [data-theme="escuro"] #navMob{ background:#0a0a0a; }
+  .btn-brand{ border-radius:0.65rem; }
+  .inp{ border-radius:0.65rem; }
+  tbody tr:hover, .rowline:hover{ background:var(--row-hover); }
 </style>
 </head>
 <body class="bg-gray-100 text-gray-900 min-h-screen">
@@ -254,7 +274,7 @@
 <div id="telaLogin" class="min-h-screen flex items-center justify-center p-6 bg-gray-100">
   <div class="card w-full max-w-sm p-6">
     <div class="text-center mb-5">
-      <img src="logo.png" alt="NEW LIFE" class="w-64 h-64 mx-auto">
+      <img src="logo.png" alt="NEW LIFE" class="logo-app w-64 h-64 mx-auto">
       <div class="text-sm font-light text-gray-500 tracking-wide">Gestão Empresarial</div>
       <div class="text-xs text-gray-400 mt-2">Sistema de gestão da New Life Diagnóstico</div>
     </div>
@@ -274,7 +294,7 @@
   <header class="bg-white border-b sticky top-0 z-40">
     <div class="w-full px-4 md:px-8 py-3 flex flex-wrap items-center gap-x-2 gap-y-1.5">
       <div class="flex items-center gap-2.5">
-        <img src="logo.png" alt="NEW LIFE" class="w-12 h-12">
+        <img src="logo.png" alt="NEW LIFE" class="logo-app w-12 h-12">
         <div class="leading-tight">
           <div class="text-[11px] font-light text-gray-500">Gestão Empresarial</div>
         </div>
@@ -1667,11 +1687,11 @@ function aplicarTema(t){
   // 'claro' (branco) e 'cinza' (cinza claro, pedido de 03/11/2026: o branco
   // puro "dói na vista"); qualquer outro valor salvo ('escuro' de aparelhos
   // antigos) é normalizado para 'claro'.
-  t = (t === 'cinza') ? 'cinza' : 'claro';
+  t = (t === 'cinza' || t === 'escuro') ? t : 'claro'; // escuro voltou 23/12/2026 (padrão aprovado); pads de assinatura seguem brancos
   document.documentElement.setAttribute('data-theme', t);
   try{ localStorage.setItem('nl_tema', t); }catch(e){}
   const s=document.getElementById('selTema'); if(s) s.value=t;
-  const bt=document.getElementById('btnTema'); if(bt) bt.textContent = (t === 'cinza') ? '🎨 Tema: Cinza' : '🎨 Tema: Claro';
+  const bt=document.getElementById('btnTema'); if(bt) bt.textContent = (t === 'cinza') ? '🎨 Tema: Cinza' : (t === 'escuro' ? '🎨 Tema: Escuro' : '🎨 Tema: Claro');
   if(typeof Chart!=='undefined'){
     const escuro = t==='escuro';
     Chart.defaults.color = escuro ? '#a1a1aa' : '#666';
@@ -1687,8 +1707,8 @@ function aplicarTema(t){
 
 /* 🎨 Botão do cabeçalho: alterna Claro × Cinza claro (03/11/2026) */
 function alternarTema(){
-  const atual = document.documentElement.getAttribute('data-theme') === 'cinza' ? 'cinza' : 'claro';
-  aplicarTema(atual === 'cinza' ? 'claro' : 'cinza');
+  const atual = document.documentElement.getAttribute('data-theme');
+  aplicarTema(atual === 'claro' ? 'escuro' : (atual === 'escuro' ? 'cinza' : 'claro'));
 }
 
 /* Toast clicável (20/10/2026): 3º arg opcional onClick — o aviso aparece NA FRENTE
