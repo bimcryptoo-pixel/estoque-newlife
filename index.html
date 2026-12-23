@@ -94,6 +94,110 @@
   /* Assinatura salva exibida: traço preto precisa de fundo branco também
      no escuro/cinza (a regra .bg-white do tema pintava de escuro e sumia). */
   [data-theme="escuro"] img.assinatura-img, [data-theme="cinza"] img.assinatura-img{ background:#ffffff !important; padding:6px; }
+
+  /* ===== PALETA PROFISSIONAL DO ESCURO (Fabio, 23/12/2026) =====
+     Base neutra preta/cinza + vermelho da empresa como destaque.
+     Acentos dessaturados e consistentes: sálvia (positivo), âmbar
+     (atenção), azul-ardósia (informação). Nada de cor pura brigando,
+     nenhum fundo claro com texto claro. */
+  [data-theme="escuro"]{ color-scheme:dark; }
+  [data-theme="escuro"] .border, [data-theme="escuro"] .border-t, [data-theme="escuro"] .border-b,
+  [data-theme="escuro"] .border-l, [data-theme="escuro"] .border-r{ border-color:var(--border); }
+  [data-theme="escuro"] .shadow-sm, [data-theme="escuro"] .shadow, [data-theme="escuro"] .shadow-lg{ box-shadow:none; }
+  /* botões de marca: vermelho da empresa (branco legível em cima) */
+  [data-theme="escuro"] .btn-brand, [data-theme="escuro"] .linhabtn.active,
+  [data-theme="escuro"] .bg-brand{ background:#C1272D; }
+  [data-theme="escuro"] .brand, [data-theme="escuro"] .tabbtn.active{ color:#f0716f; }
+  /* textos semânticos: tons sóbrios e legíveis sobre o preto */
+  [data-theme="escuro"] .text-red-500, [data-theme="escuro"] .text-red-600,
+  [data-theme="escuro"] .text-red-700, [data-theme="escuro"] .text-red-800{ color:#f08a80 !important; }
+  [data-theme="escuro"] .text-green-600, [data-theme="escuro"] .text-green-700, [data-theme="escuro"] .text-green-800,
+  [data-theme="escuro"] .text-emerald-600, [data-theme="escuro"] .text-emerald-700{ color:#8fc48a !important; }
+  [data-theme="escuro"] .text-amber-600, [data-theme="escuro"] .text-amber-700, [data-theme="escuro"] .text-amber-800,
+  [data-theme="escuro"] .text-amber-900, [data-theme="escuro"] .text-yellow-700, [data-theme="escuro"] .text-yellow-800{ color:#e0b45c !important; }
+  [data-theme="escuro"] .text-blue-600, [data-theme="escuro"] .text-blue-700, [data-theme="escuro"] .text-blue-800,
+  [data-theme="escuro"] .text-indigo-700, [data-theme="escuro"] .text-indigo-800{ color:#9db8cc !important; }
+  [data-theme="escuro"] .text-purple-600, [data-theme="escuro"] .text-purple-700,
+  [data-theme="escuro"] .text-violet-600, [data-theme="escuro"] .text-violet-700{ color:#b3a1c4 !important; }
+  [data-theme="escuro"] .text-teal-600, [data-theme="escuro"] .text-teal-700,
+  [data-theme="escuro"] .text-cyan-600, [data-theme="escuro"] .text-cyan-700{ color:#84b8b0 !important; }
+  [data-theme="escuro"] .text-orange-600, [data-theme="escuro"] .text-orange-700{ color:#dda06b !important; }
+  [data-theme="escuro"] .text-rose-600, [data-theme="escuro"] .text-rose-700,
+  [data-theme="escuro"] .text-pink-600, [data-theme="escuro"] .text-pink-700{ color:#e39aa6 !important; }
+  [data-theme="escuro"] .text-slate-500, [data-theme="escuro"] .text-slate-600,
+  [data-theme="escuro"] .text-slate-700{ color:#a8b3bf !important; }
+  /* fundos tintados claros viram véu translúcido do acento sobre o cartão */
+  [data-theme="escuro"] .bg-red-50, [data-theme="escuro"] .bg-rose-50{ background-color:rgba(193,39,45,.12) !important; }
+  [data-theme="escuro"] .bg-red-100, [data-theme="escuro"] .bg-rose-100{ background-color:rgba(193,39,45,.20) !important; }
+  [data-theme="escuro"] .bg-green-50, [data-theme="escuro"] .bg-emerald-50{ background-color:rgba(127,174,122,.10) !important; }
+  [data-theme="escuro"] .bg-green-100, [data-theme="escuro"] .bg-emerald-100{ background-color:rgba(127,174,122,.16) !important; }
+  [data-theme="escuro"] .bg-amber-50, [data-theme="escuro"] .bg-yellow-50, [data-theme="escuro"] .bg-orange-50{ background-color:rgba(217,164,65,.10) !important; }
+  [data-theme="escuro"] .bg-amber-100, [data-theme="escuro"] .bg-yellow-100{ background-color:rgba(217,164,65,.16) !important; }
+  [data-theme="escuro"] .bg-blue-50, [data-theme="escuro"] .bg-indigo-50, [data-theme="escuro"] .bg-slate-50{ background-color:rgba(125,155,179,.10) !important; }
+  [data-theme="escuro"] .bg-blue-100, [data-theme="escuro"] .bg-indigo-100, [data-theme="escuro"] .bg-slate-100{ background-color:rgba(125,155,179,.16) !important; }
+  [data-theme="escuro"] .bg-purple-50, [data-theme="escuro"] .bg-violet-50{ background-color:rgba(163,145,184,.10) !important; }
+  [data-theme="escuro"] .bg-purple-100, [data-theme="escuro"] .bg-violet-100{ background-color:rgba(163,145,184,.16) !important; }
+  [data-theme="escuro"] .bg-teal-50, [data-theme="escuro"] .bg-cyan-50{ background-color:rgba(132,184,176,.10) !important; }
+  [data-theme="escuro"] .bg-white\/80, [data-theme="escuro"] .bg-white\/70,
+  [data-theme="escuro"] .bg-white\/60, [data-theme="escuro"] .bg-white\/50{ background-color:var(--surface2) !important; }
+  /* gradientes claros (ex.: Leituras automáticas) viram cartão escuro coerente */
+  [data-theme="escuro"] .bg-gradient-to-br, [data-theme="escuro"] .bg-gradient-to-r,
+  [data-theme="escuro"] .bg-gradient-to-b{ background-image:none !important; background-color:var(--surface2) !important; }
+  /* bordas tintadas */
+  [data-theme="escuro"] .border-amber-100, [data-theme="escuro"] .border-amber-200,
+  [data-theme="escuro"] .border-amber-300, [data-theme="escuro"] .border-yellow-200,
+  [data-theme="escuro"] .border-yellow-300{ border-color:rgba(217,164,65,.40) !important; }
+  [data-theme="escuro"] .border-green-200, [data-theme="escuro"] .border-green-300,
+  [data-theme="escuro"] .border-emerald-200{ border-color:rgba(127,174,122,.40) !important; }
+  [data-theme="escuro"] .border-blue-200, [data-theme="escuro"] .border-indigo-200{ border-color:rgba(125,155,179,.40) !important; }
+  [data-theme="escuro"] .border-red-200, [data-theme="escuro"] .border-red-300{ border-color:rgba(193,39,45,.45) !important; }
+  [data-theme="escuro"] .hover\:bg-gray-100:hover, [data-theme="escuro"] .hover\:bg-gray-50:hover{ background-color:var(--surface2) !important; }
+  [data-theme="escuro"] .hover\:bg-red-50:hover{ background-color:rgba(193,39,45,.14) !important; }
+  /* banners com cor inline clara (Minhas OS) */
+  [data-theme="escuro"] #tecOfflineBar{ background:rgba(217,164,65,.14) !important; color:#e0b45c !important; }
+  [data-theme="escuro"] #tecPendBar{ background:rgba(221,160,107,.14) !important; color:#dda06b !important; }
+  [data-theme="escuro"] #nlNovosBanner{ background:rgba(193,39,45,.16) !important; color:#f08a80 !important; }
+  [data-theme="escuro"] #nlPushCard{ background:rgba(125,155,179,.10) !important; border-color:rgba(125,155,179,.40) !important; }
+  /* selos inline claros (aprovado/rejeitado/pendente) */
+  [data-theme="escuro"] .pill-inline{ background:var(--surface2) !important; color:var(--text) !important; border:1px solid var(--border); }
+  /* status/pedidos e cobertura nos acentos sóbrios */
+  [data-theme="escuro"] .st-aprovado, [data-theme="escuro"] .st-normal{ background:rgba(125,155,179,.16); color:#9db8cc; }
+  [data-theme="escuro"] .st-em_separacao, [data-theme="escuro"] .st-faturado{ background:rgba(163,145,184,.16); color:#b3a1c4; }
+  [data-theme="escuro"] .st-pronto{ background:rgba(132,184,176,.14); color:#84b8b0; }
+  [data-theme="escuro"] .st-concluido{ background:rgba(127,174,122,.16); color:#8fc48a; }
+  [data-theme="escuro"] .st-solicitado, [data-theme="escuro"] .st-alta{ background:rgba(217,164,65,.14); color:#e0b45c; }
+  [data-theme="escuro"] .st-cancelado, [data-theme="escuro"] .st-urgente{ background:rgba(193,39,45,.18); color:#f08a80; }
+  [data-theme="escuro"] .cob-ok{ background:rgba(127,174,122,.14); color:#8fc48a; border-color:rgba(127,174,122,.45); }
+  [data-theme="escuro"] .cob-warn{ background:rgba(217,164,65,.12); color:#e0b45c; border-color:rgba(217,164,65,.45); }
+  [data-theme="escuro"] .cob-crit{ background:rgba(193,39,45,.16); color:#f08a80; border-color:rgba(193,39,45,.5); }
+  [data-theme="escuro"] .cob-none{ background:rgba(168,179,191,.12); color:#a8b3bf; border-color:rgba(168,179,191,.4); }
+  [data-theme="escuro"] .cobbar{ background:#262626; }
+  [data-theme="escuro"] .urg-60{ background:rgba(221,160,107,.14); color:#dda06b; border-color:rgba(221,160,107,.45); }
+  [data-theme="escuro"] .urg-90{ background:rgba(217,164,65,.12); color:#e0b45c; border-color:rgba(217,164,65,.45); }
+  [data-theme="claro"] .text-gray-400, [data-theme="cinza"] .text-gray-400{ color:#6b7280 !important; }
+  [data-theme="cinza"] .text-gray-400, [data-theme="cinza"] .text-gray-500{ color:#525b68 !important; }
+  [data-theme="cinza"] .text-red-600{ color:#b91c1c !important; }
+
+  /* Lotes vencendo: botões inteligentes por faixa (Fabio, 23/12/2026) */
+  .venc-chips{ display:flex; flex-wrap:wrap; gap:.45rem; margin:.35rem 0 .7rem; }
+  .venc-chip{ border:1px solid var(--border); background:var(--surface2); color:var(--text);
+    border-radius:999px; padding:.42rem .8rem; font-size:.8rem; font-weight:700; cursor:pointer;
+    transition:transform .12s, border-color .12s, background .12s; white-space:nowrap; }
+  .venc-chip:hover{ transform:translateY(-1px); border-color:var(--brand); }
+  .venc-chip:active{ transform:scale(.97); }
+  .venc-chip .cnt{ font-weight:900; margin-left:.3rem; }
+  .venc-chip.ativo{ background:#C1272D; border-color:#C1272D; color:#fff; }
+  .venc-chip.f-vencidos .cnt{ color:#f08a80; } .venc-chip.f-30 .cnt{ color:#dda06b; }
+  .venc-chip.f-60 .cnt{ color:#e0b45c; } .venc-chip.f-90 .cnt{ color:#9db8cc; }
+  [data-theme="claro"] .venc-chip.f-vencidos .cnt, [data-theme="cinza"] .venc-chip.f-vencidos .cnt{ color:#b91c1c; }
+  [data-theme="claro"] .venc-chip.f-30 .cnt, [data-theme="cinza"] .venc-chip.f-30 .cnt{ color:#9a3412; }
+  [data-theme="claro"] .venc-chip.f-60 .cnt, [data-theme="cinza"] .venc-chip.f-60 .cnt{ color:#92400e; }
+  [data-theme="claro"] .venc-chip.f-90 .cnt, [data-theme="cinza"] .venc-chip.f-90 .cnt{ color:#3d5a73; }
+  .venc-chip.ativo .cnt{ color:#fff; }
+  .venc-vertodos{ width:100%; margin-top:.6rem; border:1px dashed var(--border); background:transparent;
+    color:var(--brand); font-weight:800; font-size:.85rem; border-radius:.65rem; padding:.6rem; cursor:pointer; }
+  [data-theme="escuro"] .venc-vertodos{ color:#f0716f; }
+  .venc-vertodos:hover{ border-color:var(--brand); background:var(--row-hover); }
   .brand{ color:var(--brand); }
   .bg-brand{ background:var(--brand); }
   .bg-brand-dark{ background:var(--brand-dark); }
@@ -154,7 +258,7 @@
   .cob-ok{ background:#dcfce7; color:#166534; border:1px solid #86efac; }
   .cob-warn{ background:#fef9c3; color:#854d0e; border:1px solid #fde047; }
   .cob-crit{ background:#fecaca; color:#7f1d1d; border:1px solid #fca5a5; }
-  .cob-none{ background:#f1f5f9; color:#64748b; border:1px solid #cbd5e1; }
+  .cob-none{ background:#f1f5f9; color:#52637a; border:1px solid #cbd5e1; }
   [data-theme="escuro"] .cob-ok{ background:rgba(34,197,94,.14); color:#86efac; border-color:rgba(34,197,94,.45); }
   [data-theme="escuro"] .cob-warn{ background:rgba(250,204,21,.12); color:#fde047; border-color:rgba(250,204,21,.45); }
   [data-theme="escuro"] .cob-crit{ background:rgba(239,68,68,.14); color:#fca5a5; border-color:rgba(239,68,68,.45); }
@@ -2344,21 +2448,45 @@ async function renderInicioFase2(prods, estoque, vencendo){
   }catch(e){ /* KPI é enfeite útil: falha aqui nunca trava o dashboard */ }
 }
 
+let VENC_LISTA = [], VENC_FILTRO = null, VENC_TODOS = false;
+function vencFaixa(d){ return d < 0 ? 'vencidos' : (d <= 30 ? '30' : (d <= 60 ? '60' : '90')); }
+function vencFiltrar(f){
+  VENC_FILTRO = (VENC_FILTRO === f) ? null : f;   /* tocar de novo volta */
+  VENC_TODOS = false;
+  renderVencendo(VENC_LISTA);
+}
+function vencVerTodos(){ VENC_TODOS = !VENC_TODOS; renderVencendo(VENC_LISTA); }
 function renderVencendo(lista){
   const box = document.getElementById('listaVencendo');
-  if(!lista.length){ box.innerHTML = '<span class="text-green-700 font-semibold">✓ Nenhum lote vencendo nos próximos 90 dias.</span>'; return; }
-  box.innerHTML = lista.map(v=>{
+  if(!box) return;
+  VENC_LISTA = (lista || []).slice().sort((a,b)=>Number(a.dias_para_vencer)-Number(b.dias_para_vencer));
+  if(!VENC_LISTA.length){ box.innerHTML = '<span class="text-green-700 font-semibold">✓ Nenhum lote vencendo nos próximos 90 dias.</span>'; return; }
+  const cnt = { vencidos:0, '30':0, '60':0, '90':0 };
+  VENC_LISTA.forEach(v=>{ cnt[vencFaixa(Number(v.dias_para_vencer))]++; });
+  const chip = (f, rot) => `<button type="button" class="venc-chip f-${f} ${VENC_FILTRO===f?'ativo':''}" data-venc-chip="${f}" onclick="vencFiltrar('${f}')">${rot}<span class="cnt">${cnt[f]}</span></button>`;
+  const chips = `<div class="venc-chips">
+      <button type="button" class="venc-chip ${!VENC_FILTRO?'ativo':''}" data-venc-chip="todos" onclick="VENC_FILTRO=null;VENC_TODOS=false;renderVencendo(VENC_LISTA)">Todos<span class="cnt">${VENC_LISTA.length}</span></button>
+      ${chip('vencidos','🚨 Vencidos')}${chip('30','⏰ vence em até 30 dias')}${chip('60','📅 31–60 dias')}${chip('90','👀 61–90 dias')}
+    </div>`;
+  const filtrada = VENC_FILTRO ? VENC_LISTA.filter(v=>vencFaixa(Number(v.dias_para_vencer))===VENC_FILTRO) : VENC_LISTA;
+  const mostrar = (VENC_FILTRO || VENC_TODOS) ? filtrada : filtrada.slice(0,5);
+  const linhas = mostrar.map(v=>{
     const d = Number(v.dias_para_vencer);
     let cls, rot;
     if(d < 0){ cls='urg-vencido'; rot=`VENCIDO há ${Math.abs(d)}d`; }
     else if(d <= 30){ cls='urg-30'; rot=`vence em ${d}d`; }
     else if(d <= 60){ cls='urg-60'; rot=`vence em ${d}d`; }
     else { cls='urg-90'; rot=`vence em ${d}d`; }
-    return `<div class="flex items-center justify-between gap-2 py-1.5 rowline">
+    return `<div class="flex items-center justify-between gap-2 py-1.5 rowline" data-venc-faixa="${vencFaixa(d)}">
       <div class="min-w-0"><div class="font-semibold truncate">${esc(v.produto)}</div>
       <div class="text-xs text-gray-500">${esc(v.linha)} • 📍 ${esc(v.local||'Fortaleza')} • lote ${esc(v.lote)} • ${fmtQtd(v.quantidade)} un</div></div>
       <span class="badge ${cls} shrink-0">${rot}</span></div>`;
   }).join('');
+  const resto = filtrada.length - mostrar.length;
+  const botao = (!VENC_FILTRO && filtrada.length > 5)
+    ? `<button type="button" class="venc-vertodos" data-venc-vertodos onclick="vencVerTodos()">${VENC_TODOS ? '▴ Mostrar só os 5 mais críticos' : `▾ Ver todos os ${filtrada.length} lotes`}</button>` : '';
+  const vazio = filtrada.length ? '' : '<div class="text-sm text-gray-500 py-2">Nenhum lote nessa faixa. 🎉</div>';
+  box.innerHTML = chips + vazio + linhas + botao;
 }
 
 function renderAbaixoMin(prods, estoque){
@@ -4591,10 +4719,10 @@ function renderCobertura(){
   if(!items.length){ box.innerHTML = '<div class="card p-6 text-center text-gray-400 md:col-span-2 xl:col-span-3">Nenhum produto encontrado.</div>'; return; }
   box.innerHTML = items.map(i=>{
     let badge, bar, barW;
-    if(i.cob == null){ badge = '<span class="badge cob-none">⚪ sem consumo em 2026</span>'; bar = '#94a3b8'; barW = 0; }
-    else if(i.cob < 2){ badge = '<span class="badge cob-crit">🔴 crítico</span>'; bar = '#ef4444'; barW = Math.min(i.cob/6,1)*100; }
-    else if(i.cob <= 4){ badge = '<span class="badge cob-warn">🟡 atenção</span>'; bar = '#eab308'; barW = Math.min(i.cob/6,1)*100; }
-    else { badge = '<span class="badge cob-ok">🟢 ok</span>'; bar = '#22c55e'; barW = Math.min(i.cob/6,1)*100; }
+    if(i.cob == null){ badge = '<span class="badge cob-none">⚪ sem consumo em 2026</span>'; bar = '#8a8a8a'; barW = 0; }
+    else if(i.cob < 2){ badge = '<span class="badge cob-crit">🔴 crítico</span>'; bar = '#C1272D'; barW = Math.min(i.cob/6,1)*100; }
+    else if(i.cob <= 4){ badge = '<span class="badge cob-warn">🟡 atenção</span>'; bar = '#d9a441'; barW = Math.min(i.cob/6,1)*100; }
+    else { badge = '<span class="badge cob-ok">🟢 ok</span>'; bar = '#7fae7a'; barW = Math.min(i.cob/6,1)*100; }
     const cobTxt = i.cob == null ? '—' : (i.cob >= 99 ? '99+ meses' : i.cob.toLocaleString('pt-BR',{maximumFractionDigits:1}) + ' meses');
     const abaixoMin = i.min > 0 && i.total < i.min;
     return `<div class="card p-4">
@@ -5783,7 +5911,7 @@ async function carregarContratos(){
 
     document.getElementById('tbodyContratos').innerHTML = CT_LISTA.map(c=>{
       const escuro = document.documentElement.getAttribute('data-theme')==='escuro';
-      const cor = c.sit==='acima' ? (escuro?'#f87171':'#dc2626') : c.sit==='alerta' ? (escuro?'#fbbf24':'#d97706') : (escuro?'#4ade80':'#15803d');
+      const cor = c.sit==='acima' ? (escuro?'#f08a80':'#b91c1c') : c.sit==='alerta' ? (escuro?'#e0b45c':'#b45309') : (escuro?'#8fc48a':'#3f7a3a');
       const rotSt = c.status==='encerrado'
         ? '<span class="text-gray-500 font-semibold">Encerrado</span>'
         : '<span class="text-green-700 font-semibold">Ativo</span>';
@@ -6005,7 +6133,7 @@ function desenharGraficoContrato(labels, realizado, base){
     return;
   }
   /* cor da barra pelo desempenho vs pedido ideal: acima=verde, no ideal=amarelo, abaixo=vermelho (cor atual) */
-  const VERDE='#16a34a', VERDE_H='#15803d', AMARELO='#eab308', AMARELO_H='#ca8a04';
+  const VERDE='#7fae7a', VERDE_H='#6b9a66', AMARELO='#d9a441', AMARELO_H='#c08f33';
   const corBarra = (v,i,hover)=>{
     const b = Number(base[i])||0;
     if(v > b + 0.5) return hover?VERDE_H:VERDE;
@@ -6017,7 +6145,7 @@ function desenharGraficoContrato(labels, realizado, base){
       { type:'bar', label:'Realizado', data:realizado,
         backgroundColor:realizado.map((v,i)=>corBarra(v,i,false)),
         hoverBackgroundColor:realizado.map((v,i)=>corBarra(v,i,true)), borderRadius:4 },
-      { type:'line', label:'Base contratual/mês', data:base, borderColor:'#374151', backgroundColor:'#374151', borderWidth:2, tension:0.25, pointRadius:3 }
+      { type:'line', label:'Base contratual/mês', data:base, borderColor:(document.documentElement.getAttribute('data-theme')==='escuro'?'#a3a3a3':'#374151'), backgroundColor:(document.documentElement.getAttribute('data-theme')==='escuro'?'#a3a3a3':'#374151'), borderWidth:2, tension:0.25, pointRadius:3 }
     ]},
     options:{ responsive:true, maintainAspectRatio:false,
       plugins:{ legend:{ display:true, position:'bottom', onClick:()=>{},
@@ -6025,7 +6153,7 @@ function desenharGraficoContrato(labels, realizado, base){
           { text:'Acima do ideal', fillStyle:VERDE, strokeStyle:VERDE, lineWidth:0 },
           { text:'No ideal', fillStyle:AMARELO, strokeStyle:AMARELO, lineWidth:0 },
           { text:'Abaixo do ideal', fillStyle:corMarca(), strokeStyle:corMarca(), lineWidth:0 },
-          { text:'Base contratual/mês', fillStyle:'#374151', strokeStyle:'#374151', lineWidth:2 }
+          { text:'Base contratual/mês', fillStyle:(document.documentElement.getAttribute('data-theme')==='escuro'?'#a3a3a3':'#374151'), strokeStyle:(document.documentElement.getAttribute('data-theme')==='escuro'?'#a3a3a3':'#374151'), lineWidth:2 }
         ] } } },
       scales:{ y:{ beginAtZero:true, ticks:{ precision:0 } } } }
   });
@@ -8339,10 +8467,10 @@ function osAbaOrcamentos(d){
   const o = d.os;
   const editavel = o.status!=='concluida' && o.status!=='cancelada';
   const stBadge = s => s==='aprovado'
-    ? '<span style="background:#dcfce7;color:#166534;font-size:11px;font-weight:700;border-radius:20px;padding:3px 10px">🟢 Aprovado</span>'
+    ? '<span class="pill-inline" style="background:#dcfce7;color:#166534;font-size:11px;font-weight:700;border-radius:20px;padding:3px 10px">🟢 Aprovado</span>'
     : s==='rejeitado'
-    ? '<span style="background:#fee2e2;color:#991b1b;font-size:11px;font-weight:700;border-radius:20px;padding:3px 10px">🔴 Rejeitado</span>'
-    : '<span style="background:#fef9c3;color:#854d0e;font-size:11px;font-weight:700;border-radius:20px;padding:3px 10px">🟡 Pendente</span>';
+    ? '<span class="pill-inline" style="background:#fee2e2;color:#991b1b;font-size:11px;font-weight:700;border-radius:20px;padding:3px 10px">🔴 Rejeitado</span>'
+    : '<span class="pill-inline" style="background:#fef9c3;color:#854d0e;font-size:11px;font-weight:700;border-radius:20px;padding:3px 10px">🟡 Pendente</span>';
   const rows = (d.orcamentos||[]).map(x=>`
     <div class="border rounded-lg p-2.5 text-sm">
       <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -10062,11 +10190,11 @@ function osPainelRender(){
     </div>`;
   document.getElementById('osPainelKPIs').innerHTML = [
     kpi('📋','#C1272D', tot.toLocaleString('pt-BR'), 'Atendimentos', 'OSs no filtro atual'),
-    kpi('🏥','#7c3aed', nCli.toLocaleString('pt-BR'), 'Clientes atendidos', 'clientes únicos no filtro'),
-    kpi('✅','#16a34a', pConc.toFixed(0)+'%', 'Taxa de conclusão', `${nConc.toLocaleString('pt-BR')} OSs concluídas`),
-    kpi('📂','#d97706', abertas.length.toLocaleString('pt-BR'), 'Em aberto', abertas.length? `idade média de ${idadeMedia.toFixed(0)} dias` : 'nada em aberto'),
-    kpi('⏱️','#2563eb', fmtDur(durMedia), 'Duração média', durN? 'tempo médio em campo' : 'sem horários registrados'),
-    kpi('🛡️','#0891b2', pPrev.toFixed(1)+'%', 'Preventivas', `corretivas: ${(100-pPrev).toFixed(1)}%`),
+    kpi('🏥','#7d9bb3', nCli.toLocaleString('pt-BR'), 'Clientes atendidos', 'clientes únicos no filtro'),
+    kpi('✅','#7fae7a', pConc.toFixed(0)+'%', 'Taxa de conclusão', `${nConc.toLocaleString('pt-BR')} OSs concluídas`),
+    kpi('📂','#d9a441', abertas.length.toLocaleString('pt-BR'), 'Em aberto', abertas.length? `idade média de ${idadeMedia.toFixed(0)} dias` : 'nada em aberto'),
+    kpi('⏱️','#7d9bb3', fmtDur(durMedia), 'Duração média', durN? 'tempo médio em campo' : 'sem horários registrados'),
+    kpi('🛡️','#84b8b0', pPrev.toFixed(1)+'%', 'Preventivas', `corretivas: ${(100-pPrev).toFixed(1)}%`),
   ].join('');
   // ---- rankings
   const rc = {};
@@ -10074,20 +10202,22 @@ function osPainelRender(){
   document.getElementById('osPRankCli').innerHTML = osPainelBarras(Object.entries(rc).sort((a,b)=>b[1]-a[1]).slice(0,10), '#C1272D', tot);
   const rt = {};
   fos.forEach(o=>{ const es=(o.etiquetas||[]); if(!es.length){ rt['Sem classificação']=(rt['Sem classificação']||0)+1; } else es.forEach(n=>{ rt[n]=(rt[n]||0)+1; }); });
-  document.getElementById('osPRankTipo').innerHTML = osPainelBarras(Object.entries(rt).sort((a,b)=>b[1]-a[1]).slice(0,10), '#2563eb', tot);
+  document.getElementById('osPRankTipo').innerHTML = osPainelBarras(Object.entries(rt).sort((a,b)=>b[1]-a[1]).slice(0,10), '#7d9bb3', tot);
   const rte = {};
   fatTec.forEach(a=>{ const n=(a.tecnico||'').trim(); const k=osNormNome(n); if(!k) return; if(!rte[k]) rte[k]={n, c:0, vars:{}}; rte[k].c++; rte[k].vars[n]=(rte[k].vars[n]||0)+1; if(rte[k].vars[n] > (rte[k].vars[rte[k].n]||0)) rte[k].n = n; });
-  document.getElementById('osPRankTec').innerHTML = osPainelBarras(Object.values(rte).sort((a,b)=>b.c-a.c).slice(0,10).map(e=>[e.n,e.c]), '#16a34a', fatTec.length);
+  document.getElementById('osPRankTec').innerHTML = osPainelBarras(Object.values(rte).sort((a,b)=>b.c-a.c).slice(0,10).map(e=>[e.n,e.c]), '#7fae7a', fatTec.length);
   // ---- gráficos
   osPainelDestroy();
-  const TT = { backgroundColor:'#111827', titleFont:{weight:'bold', size:12}, bodyFont:{size:12}, padding:10, cornerRadius:8, displayColors:false };
+  const TT = { backgroundColor:'#1c1c1e', borderColor:'#3a3a3a', borderWidth:1, titleColor:'#f5f5f5', bodyColor:'#d4d4d4', titleFont:{weight:'bold', size:12}, bodyFont:{size:12}, padding:10, cornerRadius:8, displayColors:false };
   const gradV = hex => c => { const {ctx, chartArea} = c.chart; if(!chartArea) return hex; const g = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top); g.addColorStop(0, hex+'30'); g.addColorStop(1, hex); return g; };
   const gradA = hex => c => { const {ctx, chartArea} = c.chart; if(!chartArea) return hex+'40'; const g = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom); g.addColorStop(0, hex+'55'); g.addColorStop(1, hex+'00'); return g; };
-  const scX = { grid:{display:false}, border:{display:false}, ticks:{font:{size:11}, color:'#6b7280'} };
-  const scY = { beginAtZero:true, grid:{color:'#f1f5f9'}, border:{display:false}, ticks:{font:{size:11}, color:'#6b7280'} };
+  const _esc = document.documentElement.getAttribute('data-theme')==='escuro';
+  const _tick = _esc ? '#a3a3a3' : '#6b7280', _grid = _esc ? 'rgba(255,255,255,.07)' : '#eef0f3';
+  const scX = { grid:{display:false}, border:{display:false}, ticks:{font:{size:11}, color:_tick} };
+  const scY = { beginAtZero:true, grid:{color:_grid}, border:{display:false}, ticks:{font:{size:11}, color:_tick} };
   const mk = (id,cfg)=>{ const el=document.getElementById(id); if(el) OS_PAINEL_CH[id]=new Chart(el,cfg); };
-  const donutCentro = { id:'osDonutCentro', afterDraw(ch){ const o = (ch.config.options.plugins||{}).osCentro; if(!o) return; const m = ch.getDatasetMeta(0); if(!m.data[0]) return; const {x, y} = m.data[0]; const ctx = ch.ctx; ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#111827'; ctx.font='900 25px system-ui, sans-serif'; ctx.fillText(o.valor, x, y-8); ctx.fillStyle='#6b7280'; ctx.font='600 10px system-ui, sans-serif'; ctx.fillText(o.rot, x, y+13); ctx.restore(); } };
-  mk('osPDonut',{type:'doughnut',data:{labels:['Corretivas','Preventivas'],datasets:[{data:[tot-nPrev,nPrev],backgroundColor:['#C1272D','#f59e0b'],borderColor:'#ffffff',borderWidth:2,hoverOffset:6}]},plugins:[donutCentro],options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',font:{size:11},padding:14}},tooltip:TT,osCentro:{valor:tot.toLocaleString('pt-BR'),rot:'OSs NO FILTRO'}}}});
+  const donutCentro = { id:'osDonutCentro', afterDraw(ch){ const o = (ch.config.options.plugins||{}).osCentro; if(!o) return; const m = ch.getDatasetMeta(0); if(!m.data[0]) return; const {x, y} = m.data[0]; const ctx = ch.ctx; ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle=(document.documentElement.getAttribute('data-theme')==='escuro'?'#f5f5f5':'#111827'); ctx.font='900 25px system-ui, sans-serif'; ctx.fillText(o.valor, x, y-8); ctx.fillStyle=(document.documentElement.getAttribute('data-theme')==='escuro'?'#a3a3a3':'#6b7280'); ctx.font='600 10px system-ui, sans-serif'; ctx.fillText(o.rot, x, y+13); ctx.restore(); } };
+  mk('osPDonut',{type:'doughnut',data:{labels:['Corretivas','Preventivas'],datasets:[{data:[tot-nPrev,nPrev],backgroundColor:['#C1272D','#d9a441'],borderColor:(document.documentElement.getAttribute('data-theme')==='escuro'?'#141414':'#ffffff'),borderWidth:2,hoverOffset:6}]},plugins:[donutCentro],options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',font:{size:11},padding:14,color:(document.documentElement.getAttribute('data-theme')==='escuro'?'#d4d4d4':'#374151')}},tooltip:TT,osCentro:{valor:tot.toLocaleString('pt-BR'),rot:'OSs NO FILTRO'}}}});
   // evolução — últimos 12 meses
   const meses=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
   const c12 = {};
@@ -10101,13 +10231,13 @@ function osPainelRender(){
   // sazonalidade (mês do ano, todos os anos do filtro)
   const cm=[0,0,0,0,0,0,0,0,0,0,0,0];
   fos.forEach(o=>{ const m=parseInt((o.created_at||'').slice(5,7),10); if(m>=1&&m<=12) cm[m-1]++; });
-  mk('osPMes',{type:'bar',data:{labels:meses,datasets:[{data:cm,backgroundColor:gradV('#7c3aed'),borderRadius:5,maxBarThickness:30}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TT},scales:{x:scX,y:scY}}});
+  mk('osPMes',{type:'bar',data:{labels:meses,datasets:[{data:cm,backgroundColor:gradV('#7d9bb3'),borderRadius:5,maxBarThickness:30}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TT},scales:{x:scX,y:scY}}});
   // dia da semana (pelas atividades)
   const sem = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
   const cs = [0,0,0,0,0,0,0];
   fatTec.forEach(a=>{ if(a.data){ const d=new Date(a.data+'T12:00:00'); if(!isNaN(d)) cs[d.getDay()]++; } });
   const maxSem = Math.max(...cs);
-  mk('osPSemana',{type:'bar',data:{labels:sem,datasets:[{data:cs,backgroundColor:cs.map(v=> v===maxSem && maxSem>0? '#2563eb' : '#bfdbfe'),borderRadius:5,maxBarThickness:30}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TT},scales:{x:scX,y:scY}}});
+  mk('osPSemana',{type:'bar',data:{labels:sem,datasets:[{data:cs,backgroundColor:cs.map(v=> v===maxSem && maxSem>0? '#C1272D' : (document.documentElement.getAttribute('data-theme')==='escuro'?'#3f3f46':'#d4d4d8')),borderRadius:5,maxBarThickness:30}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:TT},scales:{x:scX,y:scY}}});
   // evolução anual
   const ca={};
   fos.forEach(o=>{ const a=(o.created_at||'').slice(0,4); if(a) ca[a]=(ca[a]||0)+1; });
@@ -10135,8 +10265,8 @@ function osPainelBarras(entries, cor, totalGeral){
   return entries.map(([n,v],i)=>`
     <div class="flex items-center gap-2 mb-2">
       <div class="text-[11px] font-black text-gray-300 w-5 text-right">${i+1}</div>
-      <div class="text-xs w-40 xl:w-52 shrink-0 truncate" title="${esc(n)}">${esc(n)}</div>
-      <div class="flex-1 bg-gray-100 rounded-full h-[18px] overflow-hidden"><div class="h-full rounded-full" style="width:${Math.max(2,(v/max*100)).toFixed(1)}%;background:linear-gradient(90deg, ${cor}, ${cor}b3)"></div></div>
+      <div class="text-xs truncate" style="flex:0 1 34%;min-width:0" title="${esc(n)}">${esc(n)}</div>
+      <div class="flex-1 rounded-full overflow-hidden" style="background:var(--surface2);height:18px;min-width:56px"><div class="rounded-full" style="height:100%;width:${Math.max(2,(v/max*100)).toFixed(1)}%;background:linear-gradient(90deg, ${cor}, ${cor}b3)"></div></div>
       <div class="text-xs font-bold w-14 text-right">${v.toLocaleString('pt-BR')}</div>
       <div class="text-[11px] text-gray-400 w-11 text-right">${(v/total*100).toFixed(1)}%</div>
     </div>`).join('');
@@ -10643,7 +10773,7 @@ function mapaTrajetoLinha(lngLats){
   const desenhar = ()=>{ try{
     mapaTrajetoLimparLinha();
     MAPA3D.addSource('trajeto-src', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: lngLats } } });
-    MAPA3D.addLayer({ id: 'trajeto-linha', type: 'line', source: 'trajeto-src', paint: { 'line-color': '#2563eb', 'line-width': 4, 'line-opacity': 0.85 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+    MAPA3D.addLayer({ id: 'trajeto-linha', type: 'line', source: 'trajeto-src', paint: { 'line-color': '#C1272D', 'line-width': 4, 'line-opacity': 0.85 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
   }catch(e){} };
   if(MAPA3D.isStyleLoaded()) desenhar(); else MAPA3D.once('style.load', desenhar);
 }
@@ -10717,17 +10847,17 @@ async function verTrajetoTecnico(nome, dataISO){
       const ultParada = paradas.length ? paradas[paradas.length-1] : null;
       const fimEmParada = !!(ultParada && ultParada.pts[ultParada.pts.length-1]===iN);
       if(!primParada){
-        mapaTrajetoPonto(+i0.lat, +i0.lng, '#16a34a', 16, `<b>Início</b> · ${trajetoHora(i0.created_at)}`);
+        mapaTrajetoPonto(+i0.lat, +i0.lng, '#7fae7a', 16, `<b>Início</b> · ${trajetoHora(i0.created_at)}`);
       }
       // marcadores nos CENTROS dos clusters: início verde, fim vermelho, demais âmbar (visual atual)
       paradas.forEach((p,idx)=>{
-        const cor = p.pts[0]===i0 ? '#16a34a' : (p.pts[p.pts.length-1]===iN ? '#dc2626' : '#f59e0b');
+        const cor = p.pts[0]===i0 ? '#7fae7a' : (p.pts[p.pts.length-1]===iN ? '#C1272D' : '#d9a441');
         const mins = Math.round((p.t1-p.t0)/60000);
         const oss = [...new Set(p.pts.map(q=>q.os_numero).filter(Boolean))];
         mapaTrajetoPonto(p.lat, p.lng, cor, 20, `<b>🛑 Parada ${idx+1}</b><br>${trajetoHora(new Date(p.t0).toISOString())} → ${trajetoHora(new Date(p.t1).toISOString())} (${mins} min)${oss.length?`<br>OS: <b>${oss.map(esc).join(', ')}</b>`:''}`);
       });
       if(!fimEmParada){
-        mapaTrajetoPonto(+iN.lat, +iN.lng, '#dc2626', 16, `<b>Fim</b> · ${trajetoHora(iN.created_at)}${iN.os_numero?`<br>OS <b>${esc(iN.os_numero)}</b>`:''}`);
+        mapaTrajetoPonto(+iN.lat, +iN.lng, '#C1272D', 16, `<b>Fim</b> · ${trajetoHora(iN.created_at)}${iN.os_numero?`<br>OS <b>${esc(iN.os_numero)}</b>`:''}`);
       }
       MAPA_TRAJETO_LAYER = true;
       const bT = new maplibregl.LngLatBounds(); coords.forEach(c=>bT.extend([c[1], c[0]]));
