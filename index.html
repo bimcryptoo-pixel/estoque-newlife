@@ -1871,6 +1871,46 @@ function fmtQtd(n){ return Number(n).toLocaleString('pt-BR',{maximumFractionDigi
 /* ================= TEMAS ================= */
 function corMarca(){ return getComputedStyle(document.documentElement).getPropertyValue('--brand').trim() || '#C1272D'; }
 function corMarcaEscura(){ return getComputedStyle(document.documentElement).getPropertyValue('--brand-dark').trim() || '#9c1e23'; }
+/* Cores de texto/grade dos gráficos por tema (23/12/2026): legenda, eixos,
+   título e centro de donut são desenhados no canvas — cor fixa escura some
+   no tema escuro. Todo gráfico usa coresGrafico() e a troca de tema
+   atualiza os gráficos vivos. */
+function coresGrafico(){
+  const t=document.documentElement.getAttribute('data-theme');
+  if(t==='escuro') return {texto:'#d4d4d4', suave:'#a3a3a3', grade:'rgba(255,255,255,.08)'};
+  if(t==='cinza')  return {texto:'#374151', suave:'#4b5563', grade:'rgba(0,0,0,.10)'};
+  return {texto:'#374151', suave:'#6b7280', grade:'rgba(0,0,0,.08)'};
+}
+function atualizarGraficosTema(){
+  if(typeof Chart==='undefined') return;
+  const c=coresGrafico();
+  Chart.defaults.color=c.suave;
+  Chart.defaults.borderColor=c.grade;
+  let todos=[];
+  try{ todos=todos.concat(Object.entries(CH||{})); }catch(e){}
+  try{ todos=todos.concat(Object.entries(CP_CH||{})); }catch(e){}
+  try{ todos=todos.concat(Object.entries(OS_PAINEL_CH||{})); }catch(e){}
+  todos.forEach(([id,ch])=>{ try{
+    if(!ch || !ch.options) return;
+    const o=ch.options;
+    if(o.scales) Object.values(o.scales).forEach(sc=>{
+      sc.ticks=Object.assign({}, sc.ticks, {color:c.suave});
+      if(sc.grid) sc.grid.color=c.grade;
+      if(sc.border) sc.border.color=c.grade;
+      if(sc.title) sc.title.color=c.texto;
+    });
+    const p=o.plugins||{};
+    if(p.legend){ p.legend.labels=Object.assign({}, p.legend.labels, {color:c.texto}); }
+    if(p.title) p.title.color=c.texto;
+    (ch.data.datasets||[]).forEach(ds=>{
+      if(ds._marca && typeof ds.backgroundColor==='string'){ ds.backgroundColor=corMarca(); ds.hoverBackgroundColor=corMarcaEscura(); }
+      if(ds._marca && typeof ds.borderColor==='string' && ch.config.type==='line'){ ds.borderColor=corMarca(); }
+    });
+    if(id==='osPDonut' && ch.data.datasets[0])
+      ch.data.datasets[0].borderColor = document.documentElement.getAttribute('data-theme')==='escuro' ? '#141414' : '#ffffff';
+    ch.update();
+  }catch(e){} });
+}
 function aplicarTema(t){
   // TEMAS CLAROS (decisões do usuário, 20/10/2026 e 03/11/2026): o tema
   // escuro foi REMOVIDO — pintava o quadro de assinatura de preto e a caneta
@@ -1883,17 +1923,7 @@ function aplicarTema(t){
   try{ localStorage.setItem('nl_tema', t); }catch(e){}
   const s=document.getElementById('selTema'); if(s) s.value=t;
   const bt=document.getElementById('btnTema'); if(bt) bt.textContent = (t === 'cinza') ? '🎨 Tema: Cinza' : (t === 'escuro' ? '🎨 Tema: Escuro' : '🎨 Tema: Claro');
-  if(typeof Chart!=='undefined'){
-    const escuro = t==='escuro';
-    Chart.defaults.color = escuro ? '#a1a1aa' : '#666';
-    Chart.defaults.borderColor = escuro ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.08)';
-    Object.values(CH).forEach(ch=>{ try{ ch.data.datasets[0].backgroundColor=corMarca(); ch.data.datasets[0].hoverBackgroundColor=corMarcaEscura(); ch.update(); }catch(e){} });
-    Object.entries(CP_CH||{}).forEach(([id,ch])=>{ try{
-      if(id==='cpGrafCobertura'){ ch.data.datasets[1].backgroundColor=corMarca(); ch.data.datasets[1].hoverBackgroundColor=corMarcaEscura(); }
-      else { ch.data.datasets[0].backgroundColor=corMarca(); ch.data.datasets[0].hoverBackgroundColor=corMarcaEscura(); }
-      ch.update();
-    }catch(e){} });
-  }
+  atualizarGraficosTema();
 }
 
 /* 🎨 Botão do cabeçalho: alterna Claro × Cinza claro (03/11/2026) */
@@ -4338,14 +4368,14 @@ function desenharBarras(id, entries, horizontal, ehMes){
   CH[id] = new Chart(el, {
     type:'bar',
     data:{ labels: entries.map(e=> ehMes ? rotuloMes(e[0]) : e[0]),
-           datasets:[{ data: entries.map(e=>e[1]),
+           datasets:[{ data: entries.map(e=>e[1]), _marca:true,
              backgroundColor:corMarca(), hoverBackgroundColor:corMarcaEscura(), borderRadius:4 }]},
     options:{ indexAxis: horizontal?'y':'x', responsive:true, maintainAspectRatio:false,
       plugins:{ legend:{display:false},
         tooltip:{ callbacks:{ label: c => ' ' + Number(horizontal ? c.parsed.x : c.parsed.y).toLocaleString('pt-BR') + ' un' } } },
       scales: horizontal
-        ? { x:{ beginAtZero:true, ticks:{ precision:0, callback:fmtTick } }, y:{ ticks:{ autoSkip:false } } }
-        : { y:{ beginAtZero:true, ticks:{ precision:0, callback:fmtTick } } } }
+        ? { x:{ beginAtZero:true, ticks:{ precision:0, callback:fmtTick, color:coresGrafico().suave }, grid:{ color:coresGrafico().grade } }, y:{ ticks:{ autoSkip:false, color:coresGrafico().suave }, grid:{ color:coresGrafico().grade } } }
+        : { x:{ ticks:{ color:coresGrafico().suave }, grid:{ color:coresGrafico().grade } }, y:{ beginAtZero:true, ticks:{ precision:0, callback:fmtTick, color:coresGrafico().suave }, grid:{ color:coresGrafico().grade } } } }
   });
 }
 
@@ -4420,12 +4450,12 @@ function desenharLinha(id, labels, data){
   }
   CH[id] = new Chart(el, {
     type:'line',
-    data:{ labels, datasets:[{ data, borderColor:corMarca(), backgroundColor:corMarca(),
+    data:{ labels, datasets:[{ data, _marca:true, borderColor:corMarca(), backgroundColor:corMarca(),
       tension:.3, fill:false, pointRadius:3, pointHoverRadius:5 }]},
     options:{ responsive:true, maintainAspectRatio:false,
       plugins:{ legend:{display:false},
         tooltip:{ callbacks:{ label: c => ' ' + Number(c.parsed.y).toLocaleString('pt-BR',{maximumFractionDigits:1}) + ' un/mês' } } },
-      scales:{ y:{ beginAtZero:true, ticks:{ precision:0, callback: v => Number(v).toLocaleString('pt-BR') } } } }
+      scales:{ x:{ ticks:{ color:coresGrafico().suave }, grid:{ color:coresGrafico().grade } }, y:{ beginAtZero:true, ticks:{ precision:0, callback: v => Number(v).toLocaleString('pt-BR'), color:coresGrafico().suave }, grid:{ color:coresGrafico().grade } } } }
   });
 }
 
@@ -4452,11 +4482,7 @@ async function carregarArquivo(){
     }
     if(!CLIENTES.length){ await carregarClientesCache(); }
     // cores dos gráficos conforme o tema atual
-    if(typeof Chart!=='undefined'){
-      const escuro = document.documentElement.getAttribute('data-theme')==='escuro';
-      Chart.defaults.color = escuro ? '#a1a1aa' : '#6b7280';
-      Chart.defaults.borderColor = escuro ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.06)';
-    }
+    atualizarGraficosTema();
     const boxAnos = document.getElementById('arqAnos');
     if(!arqInit){
       const anos = [...new Set(CONSUMO_CACHE.map(r=>r.ano))].sort((a,b)=>b-a);
@@ -5652,11 +5678,11 @@ function cpBar(id, labels, dados, titulo){
   const el = cpChartEl(id); if(!el) return;
   const fmt = v => Number(v).toLocaleString('pt-BR');
   CP_CH[id] = new Chart(el, { type:'bar',
-    data:{ labels, datasets:[{ data:dados, backgroundColor:corMarca(), hoverBackgroundColor:corMarcaEscura(), borderRadius:5 }]},
+    data:{ labels, datasets:[{ data:dados, _marca:true, backgroundColor:corMarca(), hoverBackgroundColor:corMarcaEscura(), borderRadius:5 }]},
     options:{ responsive:true, maintainAspectRatio:false,
-      plugins:{ legend:{display:false}, title:{display:!!titulo, text:titulo||''},
+      plugins:{ legend:{display:false}, title:{display:!!titulo, text:titulo||'', color:coresGrafico().texto},
         tooltip:{ callbacks:{ label:c=>' '+fmt(c.parsed.y)+' un' } } },
-      scales:{ y:{ beginAtZero:true, ticks:{ precision:0, callback:fmt } } } } });
+      scales:{ x:{ ticks:{ color:coresGrafico().suave }, grid:{ color:coresGrafico().grade } }, y:{ beginAtZero:true, ticks:{ precision:0, callback:fmt, color:coresGrafico().suave }, grid:{ color:coresGrafico().grade } } } } });
 }
 function cpGrouped(id, itens, cobertura){
   const el = cpChartEl(id); if(!el) return;
@@ -5666,11 +5692,11 @@ function cpGrouped(id, itens, cobertura){
     data:{ labels: itens.map(i=> i.nome.length>30 ? i.nome.slice(0,30)+'…' : i.nome),
       datasets:[
         { label:'Estoque atual', data:itens.map(i=>i.est), backgroundColor: escuro?'#71717a':'#d4d4d8', borderRadius:4 },
-        { label:`Necessário (${cobertura} ${cobertura===1?'mês':'meses'})`, data:itens.map(i=>i.nec), backgroundColor:corMarca(), hoverBackgroundColor:corMarcaEscura(), borderRadius:4 }
+        { label:`Necessário (${cobertura} ${cobertura===1?'mês':'meses'})`, data:itens.map(i=>i.nec), _marca:true, backgroundColor:corMarca(), hoverBackgroundColor:corMarcaEscura(), borderRadius:4 }
       ]},
     options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
-      plugins:{ legend:{ position:'bottom' }, tooltip:{ callbacks:{ label:c=>' '+c.dataset.label+': '+fmt(c.parsed.x)+' un' } } },
-      scales:{ x:{ beginAtZero:true, ticks:{ precision:0, callback:fmt } }, y:{ ticks:{ autoSkip:false, font:{ size:11 } } } } } });
+      plugins:{ legend:{ position:'bottom', labels:{ color:coresGrafico().texto } }, tooltip:{ callbacks:{ label:c=>' '+c.dataset.label+': '+fmt(c.parsed.x)+' un' } } },
+      scales:{ x:{ beginAtZero:true, ticks:{ precision:0, callback:fmt, color:coresGrafico().suave }, grid:{ color:coresGrafico().grade } }, y:{ ticks:{ autoSkip:false, font:{ size:11 }, color:coresGrafico().suave }, grid:{ color:coresGrafico().grade } } } } });
 }
 function renderCpGraficos(grupos, meses, cobertura){
   const box = document.getElementById('cpGraficos');
@@ -6149,13 +6175,13 @@ function desenharGraficoContrato(labels, realizado, base){
     ]},
     options:{ responsive:true, maintainAspectRatio:false,
       plugins:{ legend:{ display:true, position:'bottom', onClick:()=>{},
-        labels:{ generateLabels:()=>[
-          { text:'Acima do ideal', fillStyle:VERDE, strokeStyle:VERDE, lineWidth:0 },
-          { text:'No ideal', fillStyle:AMARELO, strokeStyle:AMARELO, lineWidth:0 },
-          { text:'Abaixo do ideal', fillStyle:corMarca(), strokeStyle:corMarca(), lineWidth:0 },
-          { text:'Base contratual/mês', fillStyle:(document.documentElement.getAttribute('data-theme')==='escuro'?'#a3a3a3':'#374151'), strokeStyle:(document.documentElement.getAttribute('data-theme')==='escuro'?'#a3a3a3':'#374151'), lineWidth:2 }
+        labels:{ color:coresGrafico().texto, generateLabels:()=>[
+          { text:'Acima do ideal', fillStyle:VERDE, strokeStyle:VERDE, lineWidth:0, fontColor:coresGrafico().texto },
+          { text:'No ideal', fillStyle:AMARELO, strokeStyle:AMARELO, lineWidth:0, fontColor:coresGrafico().texto },
+          { text:'Abaixo do ideal', fillStyle:corMarca(), strokeStyle:corMarca(), lineWidth:0, fontColor:coresGrafico().texto },
+          { text:'Base contratual/mês', fillStyle:(document.documentElement.getAttribute('data-theme')==='escuro'?'#a3a3a3':'#374151'), strokeStyle:(document.documentElement.getAttribute('data-theme')==='escuro'?'#a3a3a3':'#374151'), lineWidth:2, fontColor:coresGrafico().texto }
         ] } } },
-      scales:{ y:{ beginAtZero:true, ticks:{ precision:0 } } } }
+      scales:{ x:{ ticks:{ color:coresGrafico().suave }, grid:{ color:coresGrafico().grade } }, y:{ beginAtZero:true, ticks:{ precision:0, color:coresGrafico().suave }, grid:{ color:coresGrafico().grade } } } }
   });
 }
 
